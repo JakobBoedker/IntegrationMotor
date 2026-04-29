@@ -13,13 +13,33 @@ declare global {
                         table: 'sys_module'
                         id: '912ecedb256142e9992e54c4c8b9fff8'
                     }
+                    src_server_AuthHandler_ts: {
+                        table: 'sys_module'
+                        id: 'e998373eb529434b835f8d7bd7e26bc6'
+                    }
+                    src_server_FieldMapper_ts: {
+                        table: 'sys_module'
+                        id: '28e2582978484091a4d875372490eee8'
+                    }
+                    src_server_FormatHandler_ts: {
+                        table: 'sys_module'
+                        id: 'd2a8f934cd1c42d08267eb804ef385d8'
+                    }
                     src_server_LogWriter_ts: {
                         table: 'sys_module'
                         id: 'fd7b684a57504a27be0c34a5af2aced1'
                     }
+                    src_server_TransportClient_ts: {
+                        table: 'sys_module'
+                        id: '8dfa26c0487e4bd48204f34d9dcefd36'
+                    }
                     src_server_types_ts: {
                         table: 'sys_module'
                         id: 'a52fce142dc448eb8e83041b280d1e9d'
+                    }
+                    src_server_ValidationEngine_ts: {
+                        table: 'sys_module'
+                        id: 'a0a91f481c764fc686718e6c4dc2173b'
                     }
                 }
                 composite: [
@@ -38,6 +58,15 @@ declare global {
                         key: {
                             name: 'x_1915483_engine_integrationfieldmap'
                             element: 'sn_field'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '072b014a94df43fcbab6915b5681f278'
+                        key: {
+                            name: 'x_1915483_engine_integrationregistry'
+                            element: 'oauth_expiry_path'
                             language: 'en'
                         }
                     },
@@ -317,6 +346,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '4414df22bcd845c7bc3626047861279f'
+                        key: {
+                            name: 'x_1915483_engine_integrationregistry'
+                            element: 'oauth_scope'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '4643230732414d92896f5a09ab957291'
                         key: {
@@ -557,6 +595,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '6f97ca253aa6462eb478284c485fe931'
+                        key: {
+                            name: 'x_1915483_engine_integrationregistry'
+                            element: 'oauth_token_path'
+                        }
+                    },
+                    {
                         table: 'ua_table_licensing_config'
                         id: '7463cf7cf68341f3b42dce6a0f64c21e'
                         key: {
@@ -624,11 +670,36 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '7eb5d8862e44451196d03744e5014e85'
+                        key: {
+                            name: 'x_1915483_engine_integrationregistry'
+                            element: 'oauth_token_path'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '81f1fa29133a468782e1e400b852fa6b'
+                        key: {
+                            name: 'x_1915483_engine_integrationregistry'
+                            element: 'oauth_expiry_path'
+                        }
+                    },
+                    {
                         table: 'sys_choice_set'
                         id: '84a57c7c8cac48d7a98474092747b869'
                         key: {
                             name: 'x_1915483_engine_integrationregistry'
                             element: 'auth_type'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '8550b900d0454b2290f684b83d5f0ed4'
+                        key: {
+                            name: 'x_1915483_engine_integrationregistry'
+                            element: 'oauth_scope'
                         }
                     },
                     {
@@ -852,14 +923,6 @@ declare global {
                             name: 'x_1915483_engine_integrationlog'
                             element: 'response_payload'
                             language: 'en'
-                        }
-                    },
-                    {
-                        table: 'sys_dictionary'
-                        id: 'aa2fda3b4aae47ccaf517342390ab70c'
-                        key: {
-                            name: 'x_1915483_engine_integrationregistry'
-                            element: 'direction'
                         }
                     },
                     {
@@ -1343,6 +1406,14 @@ declare global {
                             name: 'x_1915483_engine_integrationregistry'
                             element: 'format'
                             value: 'choice2'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: 'aa2fda3b4aae47ccaf517342390ab70c'
+                        key: {
+                            name: 'x_1915483_engine_integrationregistry'
+                            element: 'direction'
                         }
                     },
                 ]

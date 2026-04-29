@@ -4,6 +4,6 @@ import {TransportResponse} from './types.js'
 
 export class TransportClient {
     send (endpoint: string, method: string, payload: string, authHeader: string, timeoutMs: number): TransportResponse {
-        
+        return;
     }
 }

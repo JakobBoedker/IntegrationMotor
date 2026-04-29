@@ -27,7 +27,7 @@ export class AuthHandler {
 
         }
         if (authType === "Basic"){
-            return "Basic " + btoa(`${integration.username}:${integration.password}`);
+            return "Basic " + this.base64Encode(`${integration.username}:${integration.password}`);
         }
 
         if (authType === 'API Key'){
@@ -37,15 +37,49 @@ export class AuthHandler {
         throw new Error(`Unsupported auth_type: ${integration.auth_type}`);
     }
 
-    private fetchOAuthToken(integration: IntegrationRegistry): OAuthTokenResponse{
-        const params = new URLSearchParams()
-        params.append('grant_type', 'client_credentials');
-        params.append('client_id', integration.client_id);
-        params.append('client_secret', integration.client_secret);
-        if(integration.oauth_scope){
-            params.append('scope', integration.oauth_scope);
+    private base64Encode(str: string): string {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
+        let result = '';
+        let i = 0;
+        
+        while (i < str.length) {
+            const a = str.charCodeAt(i++);
+            const b = i < str.length ? str.charCodeAt(i++) : 0;
+            const c = i < str.length ? str.charCodeAt(i++) : 0;
+            
+            const encoded = (a << 16) | (b << 8) | c;
+            
+            result += chars.charAt((encoded >> 18) & 63) +
+                      chars.charAt((encoded >> 12) & 63) +
+                      (i - 2 < str.length ? chars.charAt((encoded >> 6) & 63) : '=') +
+                      (i - 1 < str.length ? chars.charAt(encoded & 63) : '=');
         }
-        const formBody = params.toString();
+        
+        return result;
+    }
+
+    private buildFormData(params: {[key: string]: string}): string {
+        const parts: string[] = [];
+        for (const key in params) {
+            if (params.hasOwnProperty(key) && params[key] != null) {
+                parts.push(encodeURIComponent(key) + '=' + encodeURIComponent(params[key]));
+            }
+        }
+        return parts.join('&');
+    }
+
+    private fetchOAuthToken(integration: IntegrationRegistry): OAuthTokenResponse{
+        const params: {[key: string]: string} = {
+            'grant_type': 'client_credentials',
+            'client_id': integration.client_id,
+            'client_secret': integration.client_secret
+        };
+        
+        if(integration.oauth_scope){
+            params['scope'] = integration.oauth_scope;
+        }
+        
+        const formBody = this.buildFormData(params);
         const restMessage = new RESTMessageV2();
         restMessage.setHttpMethod('POST');
         restMessage.setEndpoint(integration.token_url);
@@ -63,5 +97,4 @@ export class AuthHandler {
         
     }
 }
-
 

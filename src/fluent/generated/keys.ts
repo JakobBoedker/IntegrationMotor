@@ -25,6 +25,10 @@ declare global {
                         table: 'sys_module'
                         id: 'd2a8f934cd1c42d08267eb804ef385d8'
                     }
+                    src_server_IntegrationRouter_ts: {
+                        table: 'sys_module'
+                        id: '82c76c117d604dbeb0d7870ac185ba4a'
+                    }
                     src_server_LogWriter_ts: {
                         table: 'sys_module'
                         id: 'fd7b684a57504a27be0c34a5af2aced1'
@@ -926,6 +930,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: 'aa2fda3b4aae47ccaf517342390ab70c'
+                        key: {
+                            name: 'x_1915483_engine_integrationregistry'
+                            element: 'direction'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'aebc24177810427f832ba86f1be7959b'
                         key: {
@@ -1406,14 +1418,6 @@ declare global {
                             name: 'x_1915483_engine_integrationregistry'
                             element: 'format'
                             value: 'choice2'
-                        }
-                    },
-                    {
-                        table: 'sys_dictionary'
-                        id: 'aa2fda3b4aae47ccaf517342390ab70c'
-                        key: {
-                            name: 'x_1915483_engine_integrationregistry'
-                            element: 'direction'
                         }
                     },
                 ]

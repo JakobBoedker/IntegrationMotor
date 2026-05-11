@@ -9,7 +9,30 @@ import { FieldMapper } from './FieldMapper'
 import { TransportClient } from './TransportClient'
 
 export class IntegrationRouter {
-    handleOutbound(snRecordId: string, snTable: string): void {}
+    handleOutbound(snRecordId: string, snTable: string): void {
+        const gr = new GlideRecord('x_1915483_engine_integrationtablemap');
+        gr.addQuery('sn_table', snTable);
+        gr.query();
+        while(gr.next()){
+            const integrationSysId = gr.getValue('integration');
+            const integrationGr = new GlideRecord('x_1915483_engine_integrationregistry');
+            integrationGr.get(integrationSysId);
+
+            if (!integrationGr.getValue('active')){
+                continue;
+            }
+
+            const direction = integrationGr.getValue('direction');
+            if (direction === 'Inbound'){
+                continue
+            }
+
+            const integration = this.loadIntegration(integrationGr.getValue('name'));
+            const tableMap = this.loadTableMap(integrationSysId, snTable);
+            const payload = this.buildPayload(integration, tableMap, snRecordId, snTable, 'Outbound');
+            this.dispatch(payload);
+        }
+    }
     handleInbound(integrationKey: string, snTable: string, rawPayload: string): void {}
     handleScheduled(integrationName: string): void {}
 
@@ -109,6 +132,5 @@ export class IntegrationRouter {
     }
     
     private dispatch(payload: TransactionPayload): void {
-
     }
 }
